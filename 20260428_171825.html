@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>速率題型互動教學網頁</title>
+
+<style>
+*{box-sizing:border-box;}
+input,select,textarea{max-width:100%;}
+
+:root{
+  --paper:#fff3bd;
+  --line:rgba(120,92,40,.22);
+  --redline:rgba(210,88,65,.24);
+  --ink:#3f2b1f;
+  --card:#fffdf6;
+  --orange:#e8751a;
+  --blue:#2d7fb8;
+  --green:#39865a;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:"Microsoft JhengHei","DFKai-SB","標楷體",sans-serif;
+  color:var(--ink);
+  background:
+    linear-gradient(90deg, transparent 0 42px, var(--redline) 43px, transparent 45px),
+    repeating-linear-gradient(0deg,var(--paper) 0 34px,var(--line) 35px,var(--paper) 36px);
+}
+
+.app{
+  width:min(1100px,94vw);
+  margin:auto;
+  padding:18px 0 32px;
+}
+
+header{
+  text-align:center;
+  background:rgba(255,255,255,.78);
+  border:2px solid rgba(138,90,36,.25);
+  border-radius:24px;
+  padding:20px 14px;
+  box-shadow:0 10px 24px rgba(90,60,20,.12);
+}
+
+h1{
+  margin:0;
+  font-size:clamp(1.9rem,7vw,3.5rem);
+}
+
+.subtitle{
+  margin-top:10px;
+  line-height:1.7;
+}
+
+.panel{
+  margin-top:18px;
+  background:rgba(255,255,255,.82);
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 10px 24px rgba(90,60,20,.12);
+}
+
+.input-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+
+@media(min-width:720px){
+  .input-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+label{
+  font-weight:900;
+  display:block;
+  margin-bottom:8px;
+}
+
+input{
+  width:100%;
+  border:2px solid rgba(138,90,36,.25);
+  border-radius:16px;
+  padding:14px;
+  font-size:1.2rem;
+  font-weight:900;
+  background:#fffdf6;
+}
+
+.toolbar{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+button{
+  border:0;
+  cursor:pointer;
+  border-radius:999px;
+  padding:13px 20px;
+  font-weight:900;
+  color:#fff;
+  background:linear-gradient(135deg,#ffae42,#e8751a);
+  box-shadow:0 7px 16px rgba(180,100,20,.28);
+  font-size:1rem;
+}
+
+.question{
+  margin-top:18px;
+  padding:18px;
+  border-radius:22px;
+  background:#fffdf6;
+  border:3px dashed #d89b3d;
+  text-align:center;
+  font-size:clamp(1.35rem,5vw,2.25rem);
+  font-weight:900;
+}
+
+.road-card{
+  margin-top:18px;
+  background:rgba(255,255,255,.78);
+  border-radius:24px;
+  padding:18px;
+  overflow:hidden;
+}
+
+.road{
+  position:relative;
+  height:120px;
+  border-radius:20px;
+  background:linear-gradient(#dff4ff 0 48%, #777 48% 100%);
+  overflow:hidden;
+  border:3px solid rgba(80,80,80,.18);
+}
+
+.road::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:82px;
+  height:5px;
+  background:repeating-linear-gradient(90deg,#fff 0 32px,transparent 32px 62px);
+  animation:lineMove 1s linear infinite;
+}
+
+.car{
+  position:absolute;
+  left:10px;
+  top:50px;
+  font-size:3.6rem;
+  animation:carMove 4s ease-in-out infinite;
+  z-index:3;
+}
+
+.flag{
+  position:absolute;
+  right:16px;
+  top:28px;
+  font-size:2.5rem;
+}
+
+@keyframes carMove{
+  0%{transform:translateX(0);}
+  50%{transform:translateX(calc(94vw - 150px));}
+  100%{transform:translateX(0);}
+}
+
+@keyframes lineMove{
+  from{background-position:0 0;}
+  to{background-position:-62px 0;}
+}
+
+.info-row{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  margin-top:14px;
+}
+
+@media(min-width:720px){
+  .info-row{
+    grid-template-columns:repeat(4,1fr);
+  }
+}
+
+.info-box{
+  background:#fff8dc;
+  border-radius:18px;
+  padding:14px;
+  text-align:center;
+  font-weight:900;
+  border:2px solid rgba(216,155,61,.28);
+}
+
+.info-box span{
+  display:block;
+  font-size:clamp(1.6rem,5vw,2.6rem);
+  color:var(--orange);
+}
+
+.methods{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+}
+
+.method{
+  background:rgba(255,255,255,.84);
+  border-radius:24px;
+  padding:18px;
+  border:2px solid rgba(138,90,36,.22);
+  box-shadow:0 10px 24px rgba(90,60,20,.10);
+}
+
+.method h2{
+  margin-top:0;
+  color:#7a3f00;
+  font-size:clamp(1.35rem,5vw,2rem);
+}
+
+.step{
+  margin:12px 0;
+  padding:14px;
+  border-radius:18px;
+  background:#fff8dc;
+  line-height:1.8;
+  font-size:clamp(1.05rem,3.8vw,1.25rem);
+}
+
+.formula{
+  text-align:center;
+  font-size:clamp(1.35rem,6vw,2.5rem);
+  font-weight:900;
+  color:#214d73;
+  background:#eaf7ff;
+  border-radius:18px;
+  padding:16px;
+  margin:14px 0;
+}
+
+.answer{
+  text-align:center;
+  font-size:clamp(2rem,9vw,4rem);
+  font-weight:900;
+  color:#d35400;
+}
+
+.note{
+  margin-top:18px;
+  padding:16px;
+  border-radius:20px;
+  background:#fff;
+  border-left:8px solid var(--green);
+  line-height:1.8;
+}
+
+footer{
+  text-align:center;
+  margin-top:22px;
+  color:#6f5b3e;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <header>
+    <h1>🚗 速率題型互動教學</h1>
+    <div class="subtitle">
+      適用題型：已知「幾小時跑幾公里」，求「另一個時間可以跑幾公里」。
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="input-grid">
+      <div>
+        <label for="knownTime">已知時間（小時）</label>
+        <input id="knownTime" type="number" value="7" min="0.1" step="0.1">
+      </div>
+
+      <div>
+        <label for="knownDistance">已知距離（公里）</label>
+        <input id="knownDistance" type="number" value="300" min="0.1" step="0.1">
+      </div>
+
+      <div>
+        <label for="targetTime">要求時間（小時）</label>
+        <input id="targetTime" type="number" value="4" min="0.1" step="0.1">
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button onclick="solveProblem()">✨ 產生解題</button>
+      <button onclick="resetExample()">🔄 回到範例題</button>
+    </div>
+  </section>
+
+  <section class="question" id="questionText"></section>
+
+  <section class="road-card">
+    <div class="road">
+      <div class="car">🚗</div>
+      <div class="flag">🏁</div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-box">已知時間<span id="showKnownTime"></span></div>
+      <div class="info-box">已知距離<span id="showKnownDistance"></span></div>
+      <div class="info-box">要求時間<span id="showTargetTime"></span></div>
+      <div class="info-box">答案距離<span id="showAnswer"></span></div>
+    </div>
+  </section>
+
+  <main class="methods">
+    <section class="method">
+      <h2>① 方法一：先求 1 小時跑幾公里</h2>
+      <div class="step" id="m1s1"></div>
+      <div class="formula" id="m1f1"></div>
+      <div class="step" id="m1s2"></div>
+      <div class="formula" id="m1f2"></div>
+      <div class="answer" id="m1answer"></div>
+    </section>
+
+    <section class="method">
+      <h2>② 方法二：用比例式解題</h2>
+      <div class="step">因為速度固定，所以「時間」和「距離」成正比。</div>
+      <div class="formula" id="m2f1"></div>
+      <div class="step">交叉相乘後，再把未知數算出來。</div>
+      <div class="formula" id="m2f2"></div>
+      <div class="answer" id="m2answer"></div>
+    </section>
+
+    <section class="method">
+      <h2>③ 方法三：用倍數法思考</h2>
+      <div class="step" id="m3s1"></div>
+      <div class="formula" id="m3f1"></div>
+      <div class="step" id="m3s2"></div>
+      <div class="formula" id="m3f2"></div>
+      <div class="answer" id="m3answer"></div>
+    </section>
+  </main>
+
+  <section class="note" id="summary"></section>
+
+  <footer>
+    速率核心概念：距離 ＝ 速率 × 時間
+  </footer>
+</div>
+
+<script>
+/* 格式化數字，避免小數太長 */
+function formatNumber(num){
+  if(Number.isInteger(num)) return num.toString();
+  return Number(num.toFixed(2)).toString();
+}
+
+/* 主要解題函式：根據輸入內容即時產生三種解法 */
+function solveProblem(){
+  const knownTime=parseFloat(document.getElementById("knownTime").value);
+  const knownDistance=parseFloat(document.getElementById("knownDistance").value);
+  const targetTime=parseFloat(document.getElementById("targetTime").value);
+
+  if(knownTime<=0 || knownDistance<=0 || targetTime<=0){
+    alert("請輸入大於 0 的數字！");
+    return;
+  }
+
+  const speed=knownDistance/knownTime;
+  const answer=speed*targetTime;
+
+  const kt=formatNumber(knownTime);
+  const kd=formatNumber(knownDistance);
+  const tt=formatNumber(targetTime);
+  const sp=formatNumber(speed);
+  const ans=formatNumber(answer);
+
+  document.getElementById("questionText").textContent=
+    `甲車 ${kt} 小時跑 ${kd} 公里，${tt} 小時跑幾公里？`;
+
+  document.getElementById("showKnownTime").textContent=`${kt} 小時`;
+  document.getElementById("showKnownDistance").textContent=`${kd} 公里`;
+  document.getElementById("showTargetTime").textContent=`${tt} 小時`;
+  document.getElementById("showAnswer").textContent=`${ans} 公里`;
+
+  document.getElementById("m1s1").textContent=
+    `先求 1 小時跑幾公里，也就是用 ${kd} 公里除以 ${kt} 小時。`;
+
+  document.getElementById("m1f1").textContent=
+    `${kd} ÷ ${kt} ＝ ${sp} 公里/小時`;
+
+  document.getElementById("m1s2").textContent=
+    `再把每小時 ${sp} 公里乘以 ${tt} 小時。`;
+
+  document.getElementById("m1f2").textContent=
+    `${sp} × ${tt} ＝ ${ans}`;
+
+  document.getElementById("m1answer").textContent=
+    `${ans} 公里`;
+
+  document.getElementById("m2f1").textContent=
+    `${kt}：${kd} ＝ ${tt}：x`;
+
+  document.getElementById("m2f2").textContent=
+    `${kt}x ＝ ${kd} × ${tt}，所以 x ＝ ${ans}`;
+
+  document.getElementById("m2answer").textContent=
+    `${ans} 公里`;
+
+  document.getElementById("m3s1").textContent=
+    `先想：${tt} 小時是 ${kt} 小時的幾倍？`;
+
+  document.getElementById("m3f1").textContent=
+    `${tt} ÷ ${kt} ＝ ${formatNumber(targetTime/knownTime)}`;
+
+  document.getElementById("m3s2").textContent=
+    `所以距離也要乘上同樣的倍數。`;
+
+  document.getElementById("m3f2").textContent=
+    `${kd} × ${tt}/${kt} ＝ ${ans}`;
+
+  document.getElementById("m3answer").textContent=
+    `${ans} 公里`;
+
+  document.getElementById("summary").innerHTML=
+    `✅ 結論：如果甲車 <strong>${kt} 小時跑 ${kd} 公里</strong>，那麼 <strong>${tt} 小時</strong> 可以跑 <strong>${ans} 公里</strong>。<br>
+     這類題型的重點是：速度固定時，時間越多，距離也會依照相同比例增加。`;
+}
+
+/* 回到原始範例 */
+function resetExample(){
+  document.getElementById("knownTime").value=7;
+  document.getElementById("knownDistance").value=300;
+  document.getElementById("targetTime").value=4;
+  solveProblem();
+}
+
+/* 頁面載入後先產生範例 */
+document.addEventListener("DOMContentLoaded",solveProblem);
+</script>
+</body>
+</html>
